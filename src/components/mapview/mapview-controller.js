@@ -46,8 +46,8 @@ export default class extends Controller {
     const params = getURLParams()
     this.map = new maps.Map(this.mapTarget, {
       center: {
-        lat: Number(params.gc && params.gc.split(",")[0]) || 47.4979,
-        lng: Number(params.gc && params.gc.split(",")[1]) || 19.0402,
+        lat: Number(params.gc && params.gc.split(",")[0]) || 46.2044,
+        lng: Number(params.gc && params.gc.split(",")[1]) || 6.1432,
       },
       zoom: Number(params.gz) || 12,
       mapId: this.element.dataset.googleMapsId || undefined,
