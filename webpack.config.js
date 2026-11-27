@@ -67,9 +67,16 @@ module.exports = {
     new webpack.DefinePlugin({
       "process.env.ENV": JSON.stringify(process.env.ENV || "development"),
       ...Object.fromEntries(
-        ["SITE", "BACKEND", "PHOTO_SOURCE", "PHOTO_BUCKET", "GOOGLE_MAPS_KEY", "GOOGLE_MAPS_ID", "LOCALES"].map(
-          name => [`process.env.${name}`, JSON.stringify(process.env[name] || "")]
-        )
+        [
+          "SITE",
+          "BACKEND",
+          "DEV_API_PROXY_TARGET",
+          "PHOTO_SOURCE",
+          "PHOTO_BUCKET",
+          "GOOGLE_MAPS_KEY",
+          "GOOGLE_MAPS_ID",
+          "LOCALES",
+        ].map(name => [`process.env.${name}`, JSON.stringify(process.env[name] || "")])
       ),
     }),
     new MiniCssExtractPlugin({
