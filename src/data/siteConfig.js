@@ -2,6 +2,8 @@ module.exports = {
   ENV: process.env.ENV,
   GOOGLE_MAPS_KEY: process.env.GOOGLE_MAPS_KEY,
   GOOGLE_MAPS_ID: process.env.GOOGLE_MAPS_ID,
+  MAP_CENTER: process.env.MAP_CENTER,
+  ZOOM_LEVEL: process.env.ZOOM_LEVEL,
   SITE: process.env.SITE,
   // In development, API calls go to the local dev server, which proxies them
   // to DEV_API_PROXY_TARGET (see .eleventy.js) to avoid CORS on localhost

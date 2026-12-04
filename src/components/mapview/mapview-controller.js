@@ -51,12 +51,21 @@ export default class extends Controller {
 
   getInitialView() {
     const params = getURLParams()
+    const parseCenter = value => {
+      const [lat, lng] = (value || "").split(",").map(Number)
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null
+      return { lat, lng }
+    }
+    const defaultCenter = parseCenter(this.element.dataset.defaultCenter) || { lat: 47.4979, lng: 19.0402 }
+    const parseZoom = value => {
+      const zoom = Number(value)
+      return Number.isInteger(zoom) && zoom >= 0 && zoom <= 22 ? zoom : null
+    }
+    const requestedZoom = parseZoom(params.gz)
+    const defaultZoom = parseZoom(this.element.dataset.defaultZoom)
     return {
-      center: {
-        lat: Number(params.gc && params.gc.split(",")[0]) || 47.4979,
-        lng: Number(params.gc && params.gc.split(",")[1]) || 19.0402,
-      },
-      zoom: Number(params.gz) || 12,
+      center: parseCenter(params.gc) || defaultCenter,
+      zoom: requestedZoom === null ? (defaultZoom === null ? 12 : defaultZoom) : requestedZoom,
     }
   }
 

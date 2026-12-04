@@ -19,6 +19,8 @@ before it runs `npm run build`, where its required values are validated.
 | `MAP_TYPE` | No | Map implementation: `openstreet` (the default) or `google`. Invalid values fail the production build. |
 | `GOOGLE_MAPS_KEY` | No | Google Maps browser API key. This value is bundled into client-side JavaScript, so restrict it by domain and API rather than treating it as secret. |
 | `GOOGLE_MAPS_ID` | No | Google Maps map ID used by the map view. |
+| `MAP_CENTER` | No | Default public map center as `latitude,longitude`. |
+| `ZOOM_LEVEL` | No | Default public map zoom level, from 0 through 22. |
 | `LOCALES` | Yes | JSON-encoded array of locale objects, for example `[{"code":"en","text":"English"}]`. It must be valid JSON, not a comma-separated list. |
 
 `ENV` is set by the npm scripts rather than CI configuration: `npm run build`
