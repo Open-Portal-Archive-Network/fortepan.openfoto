@@ -21,7 +21,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.scss$/,
+        test: /\.(scss|css)$/,
         use: [
           {
             loader: MiniCssExtractPlugin.loader,
@@ -64,10 +64,23 @@ module.exports = {
         : [],
   },
   plugins: [
+    new webpack.ProvidePlugin({
+      L: "leaflet",
+    }),
     new webpack.DefinePlugin({
       "process.env.ENV": JSON.stringify(process.env.ENV || "development"),
       ...Object.fromEntries(
-        ["SITE", "BACKEND", "PHOTO_SOURCE", "PHOTO_BUCKET", "GOOGLE_MAPS_KEY", "GOOGLE_MAPS_ID", "LOCALES"].map(
+        [
+          "SITE",
+          "BACKEND",
+          "PHOTO_SOURCE",
+          "PHOTO_BUCKET",
+          "MAP_TYPE",
+          "GOOGLE_MAPS_KEY",
+          "GOOGLE_MAPS_ID",
+          "LOCALES",
+          "DEV_API_PROXY_TARGET",
+        ].map(
           name => [`process.env.${name}`, JSON.stringify(process.env[name] || "")]
         )
       ),

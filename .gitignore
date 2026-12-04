@@ -3,6 +3,7 @@ node_modules/
 
 # dotenv environment variables file
 .env
+.build.env
 
 # webpack build output
 _compiled-assets
@@ -26,3 +27,4 @@ src/data/siteConfig.js
 
 # Local session summaries (see CLAUDE.md)
 SESSION-NOTES.md
+dump.rdb

@@ -3,6 +3,7 @@
 // .env is loaded in .eleventy.js, as this file is also bundled for the browser
 module.exports = {
   ENV: process.env.ENV,
+  MAP_TYPE: process.env.MAP_TYPE || "openstreet",
   GOOGLE_MAPS_KEY: process.env.GOOGLE_MAPS_KEY,
   GOOGLE_MAPS_ID: process.env.GOOGLE_MAPS_ID,
   SITE: process.env.SITE,

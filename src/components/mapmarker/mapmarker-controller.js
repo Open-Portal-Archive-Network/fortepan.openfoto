@@ -100,7 +100,7 @@ export default class extends Controller {
   onThumbnailClicked(e) {
     e.preventDefault()
     e.stopPropagation()
-    const photoId = e.currentTarget.photoId
+    const { photoId } = e.currentTarget
     this.selectPhoto(this.photos.findIndex(photo => photo.mid.toString() === photoId.toString()))
     document.querySelectorAll(".mapmarker").forEach(marker => marker.classList.remove("is-selected"))
     this.element.classList.add("is-selected")
@@ -108,10 +108,12 @@ export default class extends Controller {
   }
 
   onMouseOver() {
-    this.element.parentElement.style.zIndex = 9999
+    const marker = this.element.closest(".leaflet-marker-icon") || this.element.parentElement
+    marker.style.zIndex = 9999
   }
 
   onMouseOut() {
-    this.element.parentElement.style.removeProperty("z-index")
+    const marker = this.element.closest(".leaflet-marker-icon") || this.element.parentElement
+    marker.style.removeProperty("z-index")
   }
 }

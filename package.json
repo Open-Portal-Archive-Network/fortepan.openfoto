@@ -10,7 +10,8 @@
     "eleventy:serve": "npx eleventy --serve",
     "webpack": "webpack",
     "webpack:watch": "webpack --watch",
-    "build": "ENV=production npm-run-all clean webpack eleventy",
+    "validate:config": "node scripts/validate-build-config",
+    "build": "ENV=production npm-run-all clean validate:config webpack eleventy",
     "dev": "ENV=development npm-run-all -l --silent clean webpack --parallel webpack:watch eleventy:serve"
   },
   "repository": {
@@ -67,6 +68,8 @@
     "@googlemaps/markerclusterer": "^2.6.2",
     "@webcomponents/webcomponentsjs": "^2.5.0",
     "custom-event-polyfill": "^1.0.7",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
     "lodash": "^4.17.15",
     "md5-file": "^5.0.0",
     "object.fromentries": "^2.0.3",
