@@ -184,11 +184,19 @@ export default class extends Controller {
         ? data.clusters.map(cluster => this.createServerCluster(cluster))
         : data.items.map(item => this.createPhotoMarker(item))
     this.markers = markers
-    this.clusterer.addMarkers(markers)
+    if (this.mapType === "google") {
+      this.clusterer.addMarkers(markers)
+    } else {
+      this.clusterer.addLayers(markers)
+    }
   }
 
   clearMarkers() {
-    this.clusterer.clearMarkers()
+    if (this.mapType === "google") {
+      this.clusterer.clearMarkers()
+    } else {
+      this.clusterer.clearLayers()
+    }
     this.markers.forEach(marker => {
       if (this.mapType === "google") marker.map = null
     })
