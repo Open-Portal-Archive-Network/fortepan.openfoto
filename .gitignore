@@ -3,6 +3,7 @@ node_modules/
 
 # dotenv environment variables file
 .env
+.build.env
 
 # webpack build output
 _compiled-assets

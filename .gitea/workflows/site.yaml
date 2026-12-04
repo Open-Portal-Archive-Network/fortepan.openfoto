@@ -27,20 +27,7 @@ jobs:
               exit 1
             fi
           done
-          CONFIG=$(curl -fsSL "$VARIABLES_JSON_URL"${BRANCH})
-          for name in SITE BACKEND PHOTO_SOURCE PHOTO_BUCKET LOCALES; do
-            value=$(jq -er --arg name "$name" '.[$name] | select(type == "string" and length > 0)' <<< "$CONFIG") || {
-              printf 'Missing or invalid configuration value: %s\n' "$name" >&2
-              exit 1
-            }
-            printf -v "$name" '%s' "$value"
-          done
-          jq -e 'type == "array"' <<< "$LOCALES" >/dev/null || {
-            printf 'Invalid configuration value: LOCALES must be a JSON-encoded array\n' >&2
-            exit 1
-          }
-          GOOGLE_MAPS_KEY=$(jq -er '.GOOGLE_MAPS_KEY // "" | select(type == "string")' <<< "$CONFIG")
-          GOOGLE_MAPS_ID=$(jq -er '.GOOGLE_MAPS_ID // "" | select(type == "string")' <<< "$CONFIG")
+          curl -fsSL "$VARIABLES_JSON_URL"${BRANCH} -o .build.env
           mkdir -p "$HOME/.docker" "$HOME/.kube" /tmp/buildkit
           AUTH=$(printf '%s:%s' "$REGISTRY_USER" "$REGISTRY_PASSWORD" | base64 -w 0)
           printf '{"auths":{"gitea.linkensphere.com":{"auth":"%s"}}}' "$AUTH" > "$HOME/.docker/config.json"
@@ -53,9 +40,6 @@ jobs:
           /tmp/buildkit/bin/buildctl --addr tcp://buildkit.openfoto.svc:1234 build \
             --frontend dockerfile.v0 --local context=. --local dockerfile=. \
             --opt "build-arg:NODE_VERSION=$(tr -d '[:space:]' < .nvmrc)" \
-            --opt "build-arg:SITE=$SITE" --opt "build-arg:BACKEND=$BACKEND" \
-            --opt "build-arg:PHOTO_SOURCE=$PHOTO_SOURCE" --opt "build-arg:PHOTO_BUCKET=$PHOTO_BUCKET" \
-            --opt "build-arg:GOOGLE_MAPS_KEY=$GOOGLE_MAPS_KEY" --opt "build-arg:GOOGLE_MAPS_ID=$GOOGLE_MAPS_ID" \
-            --opt "build-arg:LOCALES=$LOCALES" --output "type=image,name=$IMAGE,push=true"
+            --output "type=image,name=$IMAGE,push=true"
           /tmp/kubectl -n openfoto set image "deployment/${BRANCH}" "${BRANCH}=$IMAGE"
           /tmp/kubectl -n openfoto rollout status "deployment/${BRANCH}" --timeout=5m
