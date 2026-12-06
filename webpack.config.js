@@ -1,14 +1,20 @@
 const webpack = require("webpack")
 require("dotenv").config()
 const path = require("path")
+const { globSync, hasMagic } = require("glob")
 const MiniCssExtractPlugin = require("mini-css-extract-plugin")
 const Sass = require("sass")
-const Fiber = require("fibers") // makes sass faster
-const globImporter = require("node-sass-glob-importer")
 
 // Code optimizers
-const OptimizeCssAssetsPlugin = require("optimize-css-assets-webpack-plugin")
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin")
 const TerserPlugin = require("terser-webpack-plugin")
+
+const globImporter = (url, previous) => {
+  if (!hasMagic(url)) return null
+
+  const files = globSync(path.resolve(path.dirname(previous), url)).sort()
+  return { contents: files.map(file => `@import ${JSON.stringify(file)};`).join("\n") }
+}
 
 module.exports = {
   mode: process.env.ENV || "development",
@@ -40,9 +46,8 @@ module.exports = {
             options: {
               implementation: Sass,
               sassOptions: {
-                fiber: Fiber,
                 outputStyle: "expanded",
-                importer: globImporter(),
+                importer: globImporter,
               },
             },
           },
@@ -55,7 +60,7 @@ module.exports = {
     minimizer:
       process.env.ENV === "production"
         ? [
-            new OptimizeCssAssetsPlugin({}),
+            new CssMinimizerPlugin(),
             new TerserPlugin({
               exclude: /[\\/]node_modules[\\/]/,
               extractComments: false,

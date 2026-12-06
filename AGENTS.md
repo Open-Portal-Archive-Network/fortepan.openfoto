@@ -11,7 +11,7 @@ before it runs `npm run build`, where its required values are validated.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `NODE_VERSION` | No | Node image version used by Docker. Defaults to `12`; CI supplies the version from `.nvmrc`. |
+| `NODE_VERSION` | No | Node image version used by Docker. Defaults to `24.12.0`; CI supplies the version from `.nvmrc`. |
 | `SITE` | Yes | Public site URL/identity exposed through `siteConfig`. |
 | `BACKEND` | Yes | Base URL for frontend API requests. Use an empty string only when a local proxy serves `/api`. |
 | `PHOTO_SOURCE` | Yes | Base URL used to construct photo image URLs. |

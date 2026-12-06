@@ -1,13 +1,14 @@
 require("dotenv").config()
 
 const inlineSVG = require("./plugins/inlineSVG")
-const htmlmin = require("html-minifier")
+const { minify } = require("html-minifier-terser")
 const { createProxyMiddleware } = require("http-proxy-middleware")
 const siteConfig = require("./src/data/siteConfig")
 
 module.exports = eleventyConfig => {
   // Disable .gitignore and use eleventy's own ignore file instead
   eleventyConfig.setUseGitIgnore(false)
+  eleventyConfig.configureErrorReporting({ allowMissingExtensions: true })
 
   // Watch the compiled assets for changes
   eleventyConfig.addWatchTarget("./_compiled-assets/")
@@ -36,9 +37,10 @@ module.exports = eleventyConfig => {
   // Proxy /api to the backend in development so the browser doesn't hit CORS
   // (only when siteConfig.js sets DEV_API_PROXY_TARGET)
   if (siteConfig.DEV_API_PROXY_TARGET) {
-    eleventyConfig.setBrowserSyncConfig({
+    eleventyConfig.setServerOptions({
       middleware: [
-        createProxyMiddleware("/api", {
+        createProxyMiddleware({
+          pathFilter: "/api",
           target: siteConfig.DEV_API_PROXY_TARGET,
           changeOrigin: true,
           cookieDomainRewrite: "",
@@ -49,16 +51,15 @@ module.exports = eleventyConfig => {
 
   // Minify html in production
   if (process.env.ENV === "production") {
-    eleventyConfig.addTransform("htmlmin", (content, outputPath) => {
+    eleventyConfig.addTransform("htmlmin", async (content, outputPath) => {
       if (outputPath.endsWith(".html")) {
-        const minified = htmlmin.minify(content, {
+        return minify(content, {
           collapseInlineTagWhitespace: false,
           collapseWhitespace: true,
           removeComments: true,
           sortClassName: true,
           useShortDoctype: true,
         })
-        return minified
       }
       return content
     })
@@ -75,5 +76,9 @@ module.exports = eleventyConfig => {
     passthroughFileCopy: true,
     htmlTemplateEngine: "liquid",
     templateFormats: ["liquid", "md", "html", "yml"],
+    liquidOptions: {
+      dynamicPartials: false,
+      root: ["./src/components", "./src", "./src/layouts"],
+    },
   }
 }
