@@ -11,7 +11,7 @@ module.exports = {
   SITE: process.env.SITE,
   // In development, API calls go to the local dev server, which proxies them
   // to DEV_API_PROXY_TARGET (see .eleventy.js) to avoid CORS on localhost
-  BACKEND: process.env.BACKEND,
+  BACKEND: process.env.DEV_API_PROXY_TARGET ? "" : process.env.BACKEND,
   DEV_API_PROXY_TARGET: "https://testapi.example.com",
   PHOTO_SOURCE: process.env.PHOTO_SOURCE,
   PHOTO_BUCKET: process.env.PHOTO_BUCKET,
