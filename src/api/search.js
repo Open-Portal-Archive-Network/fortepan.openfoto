@@ -37,6 +37,7 @@ const transformResults = (resp, offset = 0) => {
       item.uuid = h.uuid
       item.created = h.created
       item.description = h.description
+      item.license = hit.license || h.license
       item.order = hit.order !== undefined ? Number(hit.order) : offset + index
       item.donor = h.adomanyozo_name
       item.author = hit.author
