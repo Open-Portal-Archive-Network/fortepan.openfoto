@@ -32,14 +32,16 @@ asset names.
 
 ## Local development
 
-`.eleventy.js` and `webpack.config.js` load `.env`. Create the ignored local
-`src/data/siteConfig.js` from `src/data/siteConfig.js.example` before building
-outside Docker. Do not commit `.env` or `src/data/siteConfig.js`.
+`.eleventy.js` and `webpack.config.js` load `.env`. To work locally, download the
+environment from the backend, for example
+`https://admin.photohall.ch/api/organisation-settings/view/site-staging-photohall-ch`,
+and save it as `.env`. `src/data/siteConfig.js` is committed and reads its values
+from `.env`, so it needs no local copy. Do not commit `.env`.
 
 `DEV_API_PROXY_TARGET` is local development configuration, not a Docker build
-argument. When set, Eleventy proxies browser `/api` requests to that URL to avoid
-CORS. For the current backend setup, leave `BACKEND` empty during local work and
-set `DEV_API_PROXY_TARGET` in `siteConfig.js`.
+argument. The downloaded `.env` contains it commented out: uncomment it for local
+work. When set, Eleventy proxies browser `/api` requests to that URL to avoid
+CORS, and `siteConfig.js` leaves `BACKEND` empty.
 
 Maps use OpenStreetMap by default. Set `MAP_TYPE=google` for local Google Maps
 development, then use a personally restricted key and map ID in `.env` as
