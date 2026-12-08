@@ -1,14 +1,20 @@
 const webpack = require("webpack")
 require("dotenv").config()
 const path = require("path")
+const { globSync, hasMagic } = require("glob")
 const MiniCssExtractPlugin = require("mini-css-extract-plugin")
 const Sass = require("sass")
-const Fiber = require("fibers") // makes sass faster
-const globImporter = require("node-sass-glob-importer")
 
 // Code optimizers
-const OptimizeCssAssetsPlugin = require("optimize-css-assets-webpack-plugin")
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin")
 const TerserPlugin = require("terser-webpack-plugin")
+
+const globImporter = (url, previous) => {
+  if (!hasMagic(url)) return null
+
+  const files = globSync(path.resolve(path.dirname(previous), url)).sort()
+  return { contents: files.map(file => `@import ${JSON.stringify(file)};`).join("\n") }
+}
 
 module.exports = {
   mode: process.env.ENV || "development",
@@ -21,7 +27,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.scss$/,
+        test: /\.(scss|css)$/,
         use: [
           {
             loader: MiniCssExtractPlugin.loader,
@@ -40,9 +46,8 @@ module.exports = {
             options: {
               implementation: Sass,
               sassOptions: {
-                fiber: Fiber,
                 outputStyle: "expanded",
-                importer: globImporter(),
+                importer: globImporter,
               },
             },
           },
@@ -55,7 +60,7 @@ module.exports = {
     minimizer:
       process.env.ENV === "production"
         ? [
-            new OptimizeCssAssetsPlugin({}),
+            new CssMinimizerPlugin(),
             new TerserPlugin({
               exclude: /[\\/]node_modules[\\/]/,
               extractComments: false,
@@ -64,10 +69,25 @@ module.exports = {
         : [],
   },
   plugins: [
+    new webpack.ProvidePlugin({
+      L: "leaflet",
+    }),
     new webpack.DefinePlugin({
       "process.env.ENV": JSON.stringify(process.env.ENV || "development"),
       ...Object.fromEntries(
-        ["SITE", "BACKEND", "PHOTO_SOURCE", "PHOTO_BUCKET", "GOOGLE_MAPS_KEY", "GOOGLE_MAPS_ID", "LOCALES"].map(
+        [
+          "SITE",
+          "BACKEND",
+          "PHOTO_SOURCE",
+          "PHOTO_BUCKET",
+          "MAP_TYPE",
+          "GOOGLE_MAPS_KEY",
+          "GOOGLE_MAPS_ID",
+          "MAP_CENTER",
+          "ZOOM_LEVEL",
+          "LOCALES",
+          "DEV_API_PROXY_TARGET",
+        ].map(
           name => [`process.env.${name}`, JSON.stringify(process.env[name] || "")]
         )
       ),

@@ -1,5 +1,7 @@
 // import CSS
 import "./scss/styles.scss"
+import "leaflet/dist/leaflet.css"
+import "leaflet.markercluster/dist/MarkerCluster.css"
 
 // Stimulus config to automatically require the controller js files
 import "./js/stimulus"

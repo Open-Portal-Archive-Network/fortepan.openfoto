@@ -1,6 +1,9 @@
 <div class="mapview" data-controller="mapview"
+  data-map-type="{{ siteConfig.MAP_TYPE | default: 'openstreet' }}"
   data-google-maps-key="{{ siteConfig.GOOGLE_MAPS_KEY }}"
   data-google-maps-id="{{ siteConfig.GOOGLE_MAPS_ID }}"
+  data-default-center="{{ siteConfig.MAP_CENTER }}"
+  data-default-zoom="{{ siteConfig.ZOOM_LEVEL }}"
   data-action="mapview:show@document->mapview#show
                mapview:load@document->mapview#load
                popstate@window->mapview#onPopState
