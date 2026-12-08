@@ -28,3 +28,6 @@ src/data/siteConfig.js
 # Local session summaries (see CLAUDE.md)
 SESSION-NOTES.md
 dump.rdb
+
+# Storybook static build
+_storybook
