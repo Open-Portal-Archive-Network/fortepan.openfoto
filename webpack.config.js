@@ -85,6 +85,7 @@ module.exports = {
           "GOOGLE_MAPS_ID",
           "MAP_CENTER",
           "ZOOM_LEVEL",
+          "ORG",
           "LOCALES",
           "DEV_API_PROXY_TARGET",
         ].map(

@@ -32,6 +32,7 @@ const loadListData = async () => {
           photo.uuid = h.uuid
           photo.created = h.created
           photo.description = h.description
+          photo.license = hit.license || h.license
           photo.donor = h.adomanyozo_name
           photo.author = hit.author
           photo.tags = h.tags

@@ -4,8 +4,10 @@ const inlineSVG = require("./plugins/inlineSVG")
 const { minify } = require("html-minifier-terser")
 const { createProxyMiddleware } = require("http-proxy-middleware")
 const siteConfig = require("./src/data/siteConfig")
+const fs = require("fs")
 
 module.exports = eleventyConfig => {
+  eleventyConfig.addGlobalData("organisationBranding", fs.existsSync("_compiled-assets/branding/logo.svg"))
   // Disable .gitignore and use eleventy's own ignore file instead
   eleventyConfig.setUseGitIgnore(false)
   eleventyConfig.configureErrorReporting({ allowMissingExtensions: true })

@@ -102,7 +102,7 @@ export const getURLParams = () => {
 }
 
 export const getOrg = () => {
-  return window.location.hostname
+  return config.ORG || window.location.hostname
 }
 
 export const getPrettyURLValues = path => {

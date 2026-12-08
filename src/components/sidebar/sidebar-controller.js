@@ -2,13 +2,14 @@ import { Controller } from "stimulus"
 
 import throttle from "lodash/throttle"
 import { getLocale, trigger } from "../../js/utils"
+import langData from "../../data/lang"
 import { setAppState, removeAppState, toggleAppState, appState } from "../../js/app"
 import photoManager from "../../js/photo-manager"
 import listManager from "../../js/list-manager"
 
 export default class extends Controller {
   static get targets() {
-    return ["location", "description", "approximate", "year", "donor", "author", "mid", "tags"]
+    return ["location", "description", "approximate", "year", "donor", "author", "mid", "tags", "license"]
   }
 
   connect() {
@@ -79,6 +80,21 @@ export default class extends Controller {
     } else {
       this.authorTarget.parentNode.style.display = "none"
     }
+
+    this.licenseTarget.innerHTML = ""
+    const licenseParts = data.license ? data.license.split("_") : []
+    const localeData = langData[getLocale()] || langData.en
+    const licenseDescription =
+      (data.license && localeData.licenses && localeData.licenses[data.license]) || data.license
+    const licenseImages = licenseParts.filter(part => ["cc", "by", "sa"].includes(part))
+
+    licenseImages.forEach(part => {
+      const image = document.createElement("img")
+      image.src = `/images/icons/cc/${part}.svg`
+      image.alt = licenseDescription
+      this.licenseTarget.appendChild(image)
+    })
+    this.licenseTarget.parentNode.style.display = licenseImages.length > 0 ? "block" : "none"
 
     if (!appState("is-lists")) {
       // bind history api calls to sidabar anchors
