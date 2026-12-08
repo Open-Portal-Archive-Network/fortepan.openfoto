@@ -22,6 +22,7 @@ before it runs `npm run build`, where its required values are validated.
 | `GOOGLE_MAPS_ID` | No | Google Maps map ID used by the map view. |
 | `MAP_CENTER` | No | Default public map center as `latitude,longitude`. |
 | `ZOOM_LEVEL` | No | Default public map zoom level, from 0 through 22. |
+| `BRANDING_URL` | No | Backend organisation branding asset URL; downloaded during production builds. |
 | `LOCALES` | Yes | JSON-encoded array of locale objects, for example `[{"code":"en","text":"English"}]`. It must be valid JSON, not a comma-separated list. |
 
 `ENV` is set by the npm scripts rather than CI configuration: `npm run build`

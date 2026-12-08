@@ -5,8 +5,15 @@
 >
   <div class="header-nav__logo">
     <a href="{% if locale == "en" %}/{% else %}/{{ locale }}/{% endif %}" class="header-nav__logo__link">
-      {% inlineSVG src:"src/static/images/header-logo.svg" class:"header-nav__logo" %}
-      <span data-header-nav-target="logoLabel">Fortepan<br>Method</span>
+      {% if organisationBranding %}
+        <picture class="header-nav__brand-image">
+          <source media="(max-width: 479px)" srcset="/branding/icon-180.png">
+          <img src="/branding/logo.svg" alt="Home">
+        </picture>
+      {% else %}
+        {% inlineSVG src:"src/static/images/header-logo.svg" class:"header-nav__logo" %}
+        <span data-header-nav-target="logoLabel">Fortepan<br>Method</span>
+      {% endif %}
     </a>
   </div>
 

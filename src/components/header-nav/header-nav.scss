@@ -63,6 +63,32 @@
   align-items: center;
 }
 
+.header-nav__brand-image {
+  display: block;
+  width: rem(194px);
+  max-width: 40vw;
+  line-height: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: rem(48px);
+    object-fit: contain;
+  }
+
+  @media screen and (max-width: ($breakpoint-phone-sm - 1px)) {
+    width: rem(64px);
+    max-width: rem(64px);
+
+    img {
+      height: rem(48px);
+      object-fit: contain;
+      object-position: left center;
+    }
+  }
+}
+
 .header-nav__search {
   flex: 1;
   padding-left: 2.5rem;

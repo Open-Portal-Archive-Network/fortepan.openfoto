@@ -12,10 +12,17 @@
 
     {% assign site_url = siteConfig.SITE %}
 
+    {% if organisationBranding %}
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ site_url }}/branding/icon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ site_url }}/branding/icon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ site_url }}/branding/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ site_url }}/branding/icon-180.png">
+    {% else %}
     <link rel="shortcut icon" href="{{ site_url }}/favicon.ico" />
     <link rel="apple-touch-icon" href="{{ site_url }}/images/icons/apple-touch-icon.png" />
     <link rel="mask-icon" href="{{ site_url }}/images/icons/fortepan-logo.svg" color="#F73F13">
     <link rel="icon" type="image/x-icon" href="{{ site_url }}/favicon.ico">
+    {% endif %}
     <meta name="theme-color" content="#F73F13">
 
     <meta property="twitter:image:src" content="{{ site_url }}/images/social/fortepan-twitter-1.jpg" />
