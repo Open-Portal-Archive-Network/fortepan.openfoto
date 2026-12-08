@@ -75,9 +75,16 @@
 
 .carousel-sidebar__donor,
 .carousel-sidebar__location,
-.carousel-sidebar__photographer {
+.carousel-sidebar__photographer,
+.carousel-sidebar__license {
   width: 100%;
   margin-top: rem(24px);
+}
+
+.carousel-sidebar__license img {
+  width: rem(24px);
+  height: rem(24px);
+  margin-right: rem(4px);
 }
 
 .carousel-sidebar__description {

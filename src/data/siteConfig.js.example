@@ -9,6 +9,7 @@ module.exports = {
   MAP_CENTER: process.env.MAP_CENTER,
   ZOOM_LEVEL: process.env.ZOOM_LEVEL,
   SITE: process.env.SITE,
+  ORG: process.env.ORG,
   // In development, API calls go to the local dev server, which proxies them
   // to DEV_API_PROXY_TARGET (see .eleventy.js) to avoid CORS on localhost
   BACKEND: process.env.DEV_API_PROXY_TARGET ? "" : process.env.BACKEND,

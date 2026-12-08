@@ -190,7 +190,7 @@ export default class extends Controller {
   }
 
   displayDevStatus() {
-    if (appState("is-dev")) {
+    if (appState("is-dev") && this.hasLogoLabelTarget) {
       this.logoLabelTarget.innerHTML = `${this.logoLabelTarget.textContent}<i>:dev</i>`
     }
   }

@@ -11,8 +11,9 @@
     "webpack": "webpack",
     "webpack:watch": "webpack --watch",
     "validate:config": "node scripts/validate-build-config",
-    "build": "ENV=production npm-run-all clean validate:config webpack eleventy",
-    "dev": "ENV=development npm-run-all -l --silent clean webpack --parallel webpack:watch eleventy:serve"
+    "download:branding": "node scripts/download-branding",
+    "build": "ENV=production npm-run-all clean validate:config webpack download:branding eleventy",
+    "dev": "ENV=development npm-run-all -l --silent clean webpack download:branding --parallel webpack:watch eleventy:serve"
   },
   "repository": {
     "type": "git",
