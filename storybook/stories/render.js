@@ -1,6 +1,8 @@
 import { Liquid } from "liquidjs"
 
-import { templates, svgs, lang } from "virtual:openfoto-site"
+import { templates, svgs, lang, siteConfig } from "virtual:openfoto-site"
+
+export { siteConfig }
 
 // Same idea as plugins/inlineSVG.js, but reads the SVGs bundled by .storybook/main.js
 const engine = new Liquid({
@@ -56,7 +58,22 @@ engine.registerTag("date", {
 
 // Render a component's .liquid file (path relative to src/components) with story args
 export const renderLiquid = (file, args = {}, locale = "en") =>
-  engine.parseAndRenderSync(templates[file], { lang, locale, ...args })
+  engine.parseAndRenderSync(templates[file], { lang, locale, siteConfig, ...args })
+
+// Inner markup of a <template> tag, so stories can show what the site's JS clones from it
+export const renderTemplateContent = (file, args = {}, locale = "en") => {
+  const holder = document.createElement("div")
+  holder.innerHTML = renderLiquid(file, args, locale)
+  return Array.from(holder.querySelectorAll("template"))
+    .map(template => template.innerHTML)
+    .join("")
+}
+
+// Same image URL as photoRes() in src/js/utils.js
+export const photoUrl = (photo, width = 240) =>
+  `${siteConfig.PHOTO_SOURCE}/${btoa(
+    JSON.stringify({ bucket: siteConfig.PHOTO_BUCKET, key: photo, edits: { resize: { width } } })
+  )}`
 
 export const icons = Object.keys(svgs)
   .filter(src => src.startsWith("src/static/images/icons/24/icon-"))

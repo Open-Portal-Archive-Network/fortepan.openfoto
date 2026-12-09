@@ -7,6 +7,25 @@ const require = createRequire(import.meta.url)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const VIRTUAL_ID = "virtual:openfoto-site"
 
+// Public site settings the stories may use; keys and secrets are never passed on
+const PUBLIC_SETTINGS = ["SITE", "PHOTO_SOURCE", "PHOTO_BUCKET", "MAP_TYPE", "MAP_CENTER", "ZOOM_LEVEL"]
+
+// Reads the site's .env (downloaded from the backend) without adding a dotenv dependency here
+const readEnv = () => {
+  const file = path.join(ROOT, ".env")
+  if (!fs.existsSync(file)) return {}
+  return Object.fromEntries(
+    fs
+      .readFileSync(file, "utf8")
+      .split("\n")
+      .map(line => line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/))
+      .filter(Boolean)
+      .map(([, key, value]) => [key, value.replace(/^(['"])(.*)\1$/, "$2")])
+  )
+}
+
+const ENV = readEnv()
+
 const walk = (dir, ext) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const full = path.join(dir, entry.name)
@@ -45,9 +64,12 @@ const openfotoSite = () => ({
     delete require.cache[langFile]
     const lang = require(langFile)
 
+    const siteConfig = Object.fromEntries(PUBLIC_SETTINGS.map(key => [key, ENV[key] || ""]))
+
     return `export const templates = ${JSON.stringify(templates)}
 export const svgs = ${JSON.stringify(svgs)}
-export const lang = ${JSON.stringify(lang)}`
+export const lang = ${JSON.stringify(lang)}
+export const siteConfig = ${JSON.stringify(siteConfig)}`
   },
 })
 
@@ -62,6 +84,11 @@ export default {
   ],
   viteFinal(config) {
     config.plugins = [...(config.plugins || []), openfotoSite()]
+    // Same as the site's dev server: send /api to the backend so search, autosuggest and the map get real data
+    if (ENV.DEV_API_PROXY_TARGET) {
+      config.server = config.server || {}
+      config.server.proxy = { "/api": { target: ENV.DEV_API_PROXY_TARGET, changeOrigin: true } }
+    }
     return config
   },
 }
