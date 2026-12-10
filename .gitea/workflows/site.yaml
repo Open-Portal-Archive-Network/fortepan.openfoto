@@ -37,7 +37,7 @@ jobs:
           curl -fsSL https://github.com/moby/buildkit/releases/download/v0.20.2/buildkit-v0.20.2.linux-amd64.tar.gz | tar -xz -C /tmp/buildkit
           curl -fsSL https://dl.k8s.io/release/v1.31.4/bin/linux/amd64/kubectl -o /tmp/kubectl
           chmod +x /tmp/kubectl
-          IMAGE="gitea.linkensphere.com/opan/frontend-${BRANCH}-${GITHUB_SHA}"
+          IMAGE="gitea.linkensphere.com/opan/frontend-${BRANCH}-${GITHUB_SHA}-$(date +%s)"
           /tmp/buildkit/bin/buildctl --addr tcp://buildkit.openfoto.svc:1234 build \
             --frontend dockerfile.v0 --local context=. --local dockerfile=. \
             --opt "build-arg:NODE_VERSION=$(tr -d '[:space:]' < .nvmrc)" \
