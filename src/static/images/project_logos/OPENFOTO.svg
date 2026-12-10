@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182.45 32.66">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: #e82d3f;
+      }
+
+      .cls-3 {
+        stroke-linecap: square;
+        stroke-linejoin: round;
+      }
+
+      .cls-3, .cls-4 {
+        fill: none;
+        stroke: #000;
+        stroke-width: 3px;
+      }
+
+      .cls-4 {
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="cls-2" d="M25.26,4.74v4.95h-.12c-9.12,0-16.54,7.27-16.78,16.33H3.99V4.74H25.26Z"/>
+    <g>
+      <circle class="cls-3" cx="48.98" cy="18.76" r="6.89"/>
+      <circle class="cls-3" cx="142.33" cy="18.76" r="6.89"/>
+      <circle class="cls-3" cx="174.06" cy="18.76" r="6.89"/>
+      <g>
+        <path class="cls-4" d="M80.18,18.76c0-3.81,3.08-6.89,6.89-6.89s6.88,3.08,6.88,6.89h-13.18"/>
+        <path class="cls-4" d="M80.18,18.76c0,3.81,3.08,6.89,6.89,6.89,2.05,0,3.9-.9,5.16-2.33"/>
+      </g>
+      <g>
+        <circle class="cls-3" cx="68.02" cy="18.76" r="6.89"/>
+        <line class="cls-3" x1="61.13" y1="31.16" x2="61.13" y2="20.22"/>
+      </g>
+      <g>
+        <path class="cls-3" d="M99.22,18.76c0-3.8,3.08-6.89,6.89-6.89s6.89,3.09,6.89,6.89v6.89"/>
+        <line class="cls-3" x1="99.22" y1="25.65" x2="99.22" y2="20.25"/>
+      </g>
+      <g>
+        <line class="cls-3" x1="162.25" y1="11.87" x2="152.88" y2="11.87"/>
+        <path class="cls-3" d="M156,6.92v12.49s0,2.67,0,2.67c0,1.97,1.6,3.57,3.57,3.57,1.07,0,2.02-.47,2.68-1.21"/>
+      </g>
+      <g>
+        <line class="cls-3" x1="132.15" y1="11.87" x2="122.79" y2="11.87"/>
+        <path class="cls-3" d="M126.08,25.65v-15.17s0-3.85,0-3.85c0-2.83,2.29-5.13,5.13-5.13,1.53,0,2.9.67,3.84,1.73"/>
+      </g>
+    </g>
+    <g>
+      <path d="M25.26,4.75v21.27H3.99v3.99h25.26V4.75H25.26Z"/>
+      <path d="M3.99,26.02V4.75h21.27V.76H0v25.26H3.99Z"/>
+    </g>
+  </g>
+  <path class="cls-1" d="M25.26,9.69v16.33H8.36c.24-9.06,7.66-16.33,16.78-16.33H25.26Z"/>
+</svg>
