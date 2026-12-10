@@ -2,6 +2,7 @@ name: Build and deploy site frontend
 on:
   push:
     branches: ['site-*']
+  workflow_dispatch:
 jobs:
   deploy:
     runs-on: openfoto
