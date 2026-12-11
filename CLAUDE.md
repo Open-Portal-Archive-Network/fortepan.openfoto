@@ -67,7 +67,7 @@ Use Enzo's map feature (commit `5eece40`) as the reference: `src/components/mapv
 - Event handlers named `onSomething`; call `e.preventDefault()` / `e.stopPropagation()` explicitly.
 - `async/await` is fine; prefer `Promise.all` for parallel loads. Keep optional chaining out to match existing code.
 - Comments are sparse, short and explain *why*.
-- SCSS: sizes with `rem(16px)` (defined in `scss/utils.scss`); colors from `scss/colors.scss` (`$light-base`, `$dark-secondary`, `$red`, ...); breakpoints `@media screen and (max-width: ($breakpoint-desktop - 1px))`; theme variants with `.theme--light &` / `.theme--dark &`; fonts via mixins `font-body`, `font-heading-bold`, `font-heading-demi` and classes `.h1`/`.h3`/`.caption`.
+- SCSS: sizes with `rem(16px)` (defined in `scss/utils.scss`); colors from `scss/colors.scss` (`$light-base`, `$dark-secondary`, `$primary`, ...); breakpoints `@media screen and (max-width: ($breakpoint-desktop - 1px))`; theme variants with `.theme--light &` / `.theme--dark &`; fonts via mixins `font-body`, `font-heading-bold`, `font-heading-demi` and classes `.h1`/`.h3`/`.caption`.
 - Commit messages: short, often prefixed `Feat:` / `Fix:` / `chore:` (e.g. "Feat: Geotagging Map View").
 
 ## ⚠️ Gotchas
