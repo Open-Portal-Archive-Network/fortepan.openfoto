@@ -160,7 +160,7 @@
 }
 
 .home__intro {
-  // border-top: rem(8px) solid $red;
+  // border-top: rem(8px) solid $primary;
   position: relative;
   padding: rem(48px) 0;
   max-width: rem(1140px);
@@ -335,8 +335,8 @@
       }
 
       &:hover + .list-item__meta h5 a {
-        color: $red;
-        border-color: $red;
+        color: $primary;
+        border-color: $primary;
       }
     }
 
@@ -375,8 +375,8 @@
         }
 
         &:hover a {
-          color: $red;
-          border-color: $red;
+          color: $primary;
+          border-color: $primary;
         }
       }
 

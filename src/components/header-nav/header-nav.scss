@@ -129,7 +129,7 @@
     }
 
     i {
-      color: $red;
+      color: $primary;
       font-style: normal;
     }
   }
@@ -411,7 +411,7 @@
   }
 
   .theme--dark & {
-    background-color: $red;
+    background-color: $primary;
   }
 
   &::after {
@@ -440,7 +440,7 @@ body[data-lang="en"] .header-nav__link.lang-en,
 body[data-lang="it"] .header-nav__link.lang-it,
 body[data-lang="pl"] .header-nav__link.lang-pl,
 body[data-lang="fr"] .header-nav__link.lang-fr {
-  background-color: rgba($red, 0.1);
+  background-color: rgba($primary, 0.1);
   position: relative;
 
   &::after {
@@ -461,7 +461,7 @@ body[data-lang="fr"] .header-nav__link.lang-fr {
     width: rem(10px);
     height: rem(10px);
     border-radius: 50%;
-    background-color: $red;
+    background-color: $primary;
     position: absolute;
     right: rem(14px);
     top: 0.75rem;

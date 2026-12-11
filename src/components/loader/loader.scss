@@ -41,11 +41,11 @@
     top: 0.5rem;
 
     .theme--light & {
-      border: 3px solid rgba($red, 0.15);
+      border: 3px solid rgba($primary, 0.15);
     }
 
     .theme--dark & {
-      border: 3px solid rgba($red, 0.4);
+      border: 3px solid rgba($primary, 0.4);
     }
   }
 }
@@ -83,7 +83,7 @@
     height: 40px;
     width: 40px;
     clip: rect(0, 40px, 40px, 20px);
-    border: 3px solid $red;
+    border: 3px solid $primary;
     border-radius: 50%;
     animation: loader-rotate-3 1.2s $ease-in-out-quart infinite;
   }
