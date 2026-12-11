@@ -23,11 +23,11 @@ button,
 
 .button--primary {
   color: $light-base;
-  background-color: $red;
+  background-color: $primary;
 
   &:hover,
   &:active {
-    background-color: darken($red, 5);
+    background-color: darken($primary, 5);
   }
 }
 

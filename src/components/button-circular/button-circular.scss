@@ -39,13 +39,13 @@
   }
 
   .theme--light &--red {
-    color: $red;
+    color: $primary;
     background-color: transparent;
   }
 
   .theme--light &--red:hover {
     color: $light-base;
-    background-color: $red;
+    background-color: $primary;
   }
 
   .theme--light &--has-background {
@@ -78,13 +78,13 @@
   }
 
   .theme--dark &--red {
-    color: $red;
+    color: $primary;
     background-color: transparent;
   }
 
   .theme--dark &--red:hover {
     color: $light-base;
-    background-color: $red;
+    background-color: $primary;
   }
 
   .theme--dark &--has-background {

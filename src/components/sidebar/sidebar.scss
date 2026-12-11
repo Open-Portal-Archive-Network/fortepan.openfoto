@@ -44,8 +44,8 @@
     transition: color 0.2s $ease-out-expo, border-color 0.2s $ease-out-expo;
 
     &:hover {
-      color: $red;
-      border-bottom-color: $red;
+      color: $primary;
+      border-bottom-color: $primary;
     }
   }
 

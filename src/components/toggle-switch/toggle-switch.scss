@@ -29,7 +29,7 @@
   }
 
   &.is-selected {
-    background-color: $red;
+    background-color: $primary;
 
     &:after {
       transform: translateX(24px);

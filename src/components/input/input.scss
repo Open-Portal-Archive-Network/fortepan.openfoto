@@ -22,7 +22,7 @@
   }
 
   .error & {
-    color: $red;
+    color: $primary;
   }
 }
 
@@ -78,6 +78,6 @@
   }
 
   .error & {
-    box-shadow: 0px 0px 0px 1px $red inset;
+    box-shadow: 0px 0px 0px 1px $primary inset;
   }
 }

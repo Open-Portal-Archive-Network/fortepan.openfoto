@@ -75,12 +75,12 @@
   &.is-active {
     .theme--light & {
       color: $light-base;
-      background-color: $red;
+      background-color: $primary;
     }
 
     .theme--dark & {
       color: $light-base;
-      background-color: $red;
+      background-color: $primary;
     }
 
     &.is-empty {
@@ -92,7 +92,7 @@
   .theme--light &,
   .theme--dark & {
     color: $light-base;
-    background-color: $red;
+    background-color: $primary;
   }
 }
 
@@ -175,11 +175,11 @@
   }
 
   .theme--light & {
-    background-color: $red;
+    background-color: $primary;
   }
 
   .theme--dark & {
-    background-color: $red;
+    background-color: $primary;
   }
 }
 
@@ -237,7 +237,7 @@
   .theme--light &:hover,
   .theme--dark &:hover {
     color: $light-base;
-    background: $red;
+    background: $primary;
   }
 
   &.photos-timeline__year-label--yearEnd {
@@ -263,7 +263,7 @@
     width: rem(2px);
     height: rem(14px);
     border-radius: 1px;
-    background-color: $red;
+    background-color: $primary;
 
     opacity: 0;
     transform: scale(0);
