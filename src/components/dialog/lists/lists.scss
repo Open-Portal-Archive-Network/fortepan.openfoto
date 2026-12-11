@@ -108,7 +108,7 @@
   transition: color 0.2s $ease-out-expo;
 
   &:hover {
-    color: $red;
+    color: $primary;
   }
 }
 
@@ -156,7 +156,7 @@
 }
 
 .dialog-lists__delete-title {
-  color: $red;
+  color: $primary;
 }
 
 .dialog-lists__privacy-switch {

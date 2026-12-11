@@ -49,6 +49,7 @@ module.exports = {
                 outputStyle: "expanded",
                 importer: globImporter,
               },
+              additionalData: `$primary: ${process.env.ORG_ACCENT || "#f73f13"};`,
             },
           },
         ],

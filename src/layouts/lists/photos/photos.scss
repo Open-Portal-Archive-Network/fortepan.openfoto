@@ -125,8 +125,8 @@
     transition: color 0.2s $ease-out-expo, border-color 0.2s $ease-out-expo, opacity 0.2s $ease-out-expo;
 
     &:hover {
-      color: $red;
-      border-color: $red;
+      color: $primary;
+      border-color: $primary;
     }
 
     &.photos-title__list-link {
